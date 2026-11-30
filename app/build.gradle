@@ -9,7 +9,7 @@ android {
         versionCode 1
         versionName '0.1-prueba'
     }
-    flavorDimensions 'juego'
+    flavorDimensions = ['juego']
     productFlavors {
         gira {
             dimension 'juego'

@@ -37,9 +37,9 @@ La navegación queda limitada al sitio del juego; no hay puente JavaScript nativ
 - `twa-manifest.json` es histórico y **no se usa** para compilar.
 - No se modifica la ficha Play Console ni el paquete de la aplicación de celular.
 
-Actions → **APK de prueba Android TV** compila con `lintDebug assembleDebug` y publica
+Actions → **APK de prueba Android TV** compila con `lintGiraDebug lintApagonDebug assembleDebug` y publica
 APK y checksum SHA-256 en una prerelease. Para compilar localmente: JDK 17, Gradle 8.13,
-Android SDK 36/Build Tools 35.0.0 y `gradle lintDebug assembleDebug`.
+Android SDK 36/Build Tools 35.0.0 y `gradle lintGiraDebug lintApagonDebug assembleDebug`.
 
 ## Estado
 

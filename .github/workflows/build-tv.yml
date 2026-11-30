@@ -30,7 +30,7 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: tv-debug-signing-v1
-      - run: gradle --no-daemon lintDebug assembleDebug
+      - run: gradle --no-daemon lintGiraDebug lintApagonDebug assembleDebug
       - name: Preparar descarga
         run: |
           cp app/build/outputs/apk/gira/debug/app-gira-debug.apk gira-y-adivina-tv-prueba.apk
