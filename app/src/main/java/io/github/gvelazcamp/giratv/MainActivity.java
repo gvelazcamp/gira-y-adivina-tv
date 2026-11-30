@@ -77,7 +77,7 @@ public final class MainActivity extends Activity {
         Uri game = Uri.parse(BuildConfig.GAME_URL);
         String path = uri.getPath();
         return "https".equals(uri.getScheme()) && game.getHost().equals(uri.getHost())
-            && path != null && path.startsWith("/gira-y-adivina-rioplatense/");
+            && path != null && path.startsWith(BuildConfig.ALLOWED_PATH);
     }
     private void showError() {
         if (errorVisible || isFinishing()) return;
@@ -87,7 +87,7 @@ public final class MainActivity extends Activity {
         box.setPadding(64,64,64,64);
         box.setBackgroundColor(Color.rgb(22,11,36));
         TextView message = new TextView(this);
-        message.setText("No pudimos abrir Sala TV. Revisá la conexión a internet y volvé a intentar.");
+        message.setText("No pudimos abrir " + BuildConfig.TITLE + ". Revisá la conexión a internet y volvé a intentar.");
         message.setTextColor(Color.WHITE); message.setTextSize(24);
         box.addView(message);
         Button retry = new Button(this); retry.setText("Volver a intentar");
@@ -118,7 +118,7 @@ public final class MainActivity extends Activity {
     @SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed() { showExitDialog(); }
     private void showExitDialog() {
-        new AlertDialog.Builder(this).setTitle("Sala TV")
+        new AlertDialog.Builder(this).setTitle(BuildConfig.TITLE)
             .setMessage("Salir cerrará la sala y la partida actual.")
             .setPositiveButton("Seguir jugando", (d,w) -> { if(web != null) web.requestFocus(); })
             .setNeutralButton("Nueva sala", (d,w) -> openGame())

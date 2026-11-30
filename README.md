@@ -55,3 +55,27 @@ No se ha publicado en Play Store ni preparado firma de producción. Integrarla e
 ficha existente exige revisar el proyecto/firma Android actual. Este paquete separado
 es solo para probar. No se configuró un dominio propio: si cambia, actualizar `GAME_URL`
 y el filtro de navegación de `MainActivity` y recompilar.
+
+## Apagón · prueba
+
+Segundo juego para la tele, con la misma idea de Sala TV: la tele muestra el juego y cada
+celular es una linterna. Cooperativo, de 1 a 4 jugadores.
+
+- **Tele:** https://gvelazcamp.github.io/gira-y-adivina-tv/apagon/ o el APK
+  `apagon-tv-prueba.apk` de la misma prerelease (app «Apagón · Prueba», paquete
+  `io.github.gvelazcamp.apagontv.prueba`). Se instala aparte de Girá y Adiviná TV.
+- **Celulares:** escanear el QR de la tele o abrir
+  https://gvelazcamp.github.io/gira-y-adivina-tv/apagon/control.html y poner el código.
+- **Cómo se juega:** Luci solo camina donde hay luz. Las sombras se deshacen con la luz.
+  La puerta violeta se abre con dos linternas juntas; la pista secreta aparece en el
+  celular de quien la alumbre con UV y la llave solo se ve con UV. Se gana al llegar a la
+  central. Batería: se gasta con la luz y se carga sacudiendo el celular (o tocando «Cargar»).
+- **Control:** giroscopio (celu acostado, punta hacia la tele; «Recentrar» si se corre) o
+  arrastrando el dedo. En iPhone hay que aceptar el permiso de movimiento y no vibra.
+- **Prueba sin celulares:** `apagon/index.html?demo=1` agrega una linterna con el mouse.
+
+La web está en `web/apagon/` y el workflow **Publicar web (Apagón)** la copia a la rama
+`gh-pages`. GitHub Pages tiene que estar activado con la rama `gh-pages` (Settings → Pages).
+Usa los mismos brokers MQTT públicos que Sala TV (código: primer dígito = broker).
+Arte generado con Ideogram. Probado con dos celulares simulados y broker local: entrada,
+apuntado, puerta, pista UV, llave, reja y victoria. Pendiente: prueba en TV física.

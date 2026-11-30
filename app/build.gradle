@@ -8,7 +8,24 @@ android {
         targetSdk 36
         versionCode 1
         versionName '0.1-prueba'
-        buildConfigField 'String', 'GAME_URL', '"https://gvelazcamp.github.io/gira-y-adivina-rioplatense/index.html?tvhost=1"'
+    }
+    flavorDimensions 'juego'
+    productFlavors {
+        gira {
+            dimension 'juego'
+            buildConfigField 'String', 'GAME_URL', '"https://gvelazcamp.github.io/gira-y-adivina-rioplatense/index.html?tvhost=1"'
+            buildConfigField 'String', 'ALLOWED_PATH', '"/gira-y-adivina-rioplatense/"'
+            buildConfigField 'String', 'TITLE', '"Sala TV"'
+            manifestPlaceholders = [appLabel: 'Girá y Adiviná TV · Prueba']
+        }
+        apagon {
+            dimension 'juego'
+            applicationId 'io.github.gvelazcamp.apagontv'
+            buildConfigField 'String', 'GAME_URL', '"https://gvelazcamp.github.io/gira-y-adivina-tv/apagon/index.html"'
+            buildConfigField 'String', 'ALLOWED_PATH', '"/gira-y-adivina-tv/apagon/"'
+            buildConfigField 'String', 'TITLE', '"Apagón"'
+            manifestPlaceholders = [appLabel: 'Apagón · Prueba']
+        }
     }
     buildFeatures { buildConfig true }
     buildTypes {

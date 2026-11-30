@@ -2,6 +2,7 @@ name: APK de prueba Android TV
 on:
   push:
     branches: [main]
+    paths-ignore: ['web/**', '.github/workflows/web.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,13 +33,15 @@ jobs:
       - run: gradle --no-daemon lintDebug assembleDebug
       - name: Preparar descarga
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk gira-y-adivina-tv-prueba.apk
-          sha256sum gira-y-adivina-tv-prueba.apk > SHA256SUMS.txt
+          cp app/build/outputs/apk/gira/debug/app-gira-debug.apk gira-y-adivina-tv-prueba.apk
+          cp app/build/outputs/apk/apagon/debug/app-apagon-debug.apk apagon-tv-prueba.apk
+          sha256sum gira-y-adivina-tv-prueba.apk apagon-tv-prueba.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: gira-y-adivina-tv-prueba
           path: |
             gira-y-adivina-tv-prueba.apk
+            apagon-tv-prueba.apk
             SHA256SUMS.txt
           retention-days: 30
       - name: Publicar APK de prueba
@@ -46,4 +49,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="prueba-tv-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" gira-y-adivina-tv-prueba.apk SHA256SUMS.txt --prerelease --title "Sala TV · prueba ${GITHUB_RUN_NUMBER}" --notes "APK de instalación manual para Android TV. Requiere internet y celulares. Pendiente de validación en una TV física. No es una publicación en Play Store. Código: ${GITHUB_SHA}."
+          gh release create "$tag" gira-y-adivina-tv-prueba.apk apagon-tv-prueba.apk SHA256SUMS.txt --prerelease --title "Sala TV · prueba ${GITHUB_RUN_NUMBER}" --notes "APKs de instalación manual para Android TV: Girá y Adiviná TV y Apagón. Requiere internet y celulares. Pendiente de validación en una TV física. No es una publicación en Play Store. Código: ${GITHUB_SHA}."
