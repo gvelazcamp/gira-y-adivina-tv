@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0d18"><title>Apagón · Linterna</title>
+<link rel="icon" href="img/icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#0b0d18;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--ink:#eef0ff;--mute:#9aa1cf;--c:#ff4650;--uv:#b05aff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+main{min-height:100%;display:flex;flex-direction:column;gap:14px;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:520px;margin:0 auto}
+[hidden]{display:none!important}
+h1{font-family:Bungee;font-weight:400;margin:0;font-size:30px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;font:700 20px Rubik,sans-serif;padding:14px;border-radius:14px;border:2px solid #4a3f78;background:#151833;color:#fff}
+input:focus{outline:3px solid #37d6c0}
+button{font:900 18px Rubik,sans-serif;border:0;border-radius:18px;padding:16px;color:#fff;background:#252a4d;cursor:pointer}
+.main{background:#ffcf4d;color:#1a1230;font-family:Bungee;font-weight:400;font-size:22px;width:100%;margin-top:18px}
+.err{color:#ff9aa6;min-height:22px;margin-top:10px}
+.hd{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);display:grid;place-items:center;font-family:Bungee;color:#0b0b14;font-size:20px;flex:none}
+.hd .n{font-weight:900;font-size:19px}.hd small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.batt{margin-left:auto;text-align:right;font-weight:900}
+.bar{height:10px;width:90px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+#pad{position:relative;aspect-ratio:1;width:100%;max-width:340px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#161a36,#0b0d1c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 0 40px color-mix(in srgb,var(--c) 30%,transparent);touch-action:none;overflow:hidden}
+#pad .r{position:absolute;border-radius:50%;border:1px dashed rgba(255,255,255,.14)}
+#pad .h,#pad .v{position:absolute;background:rgba(255,255,255,.1)}#pad .h{left:8%;right:8%;top:50%;height:1px}#pad .v{top:8%;bottom:8%;left:50%;width:1px}
+#dot{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 24px var(--c),0 0 60px var(--c);left:50%;top:50%}
+#padTip{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:13px;font-weight:700;color:var(--mute);pointer-events:none}
+.tip{text-align:center;font-weight:900;letter-spacing:2px;font-size:13px;color:var(--mute)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+#luz,#uv{height:84px;font-family:Bungee;font-weight:400;font-size:26px;letter-spacing:2px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#7c83b0}
+#luz.on{background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,#fff),var(--c));color:#fff;border-color:transparent;box-shadow:0 0 28px var(--c)}
+#uv.on{background:radial-gradient(circle,#c38aff,#7a2ee0);color:#fff;border-color:transparent;box-shadow:0 0 30px var(--uv)}
+.small{font-size:15px;padding:12px}
+#cargar{background:#3a3210;color:#ffcf4d}
+#heart{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:900}
+#heart b{color:#ff5a6e;font-size:22px;display:inline-block}
+#heart.l1 b{animation:beat 1s infinite}#heart.l2 b{animation:beat .6s infinite}#heart.l3 b{animation:beat .35s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}}
+#msg{min-height:22px;text-align:center;font-weight:700;color:#ffcf4d}
+#pista{position:fixed;inset:0;z-index:5;background:rgba(10,6,24,.94);display:grid;place-items:center;padding:24px;text-align:center}
+#pista .lens{width:min(80vw,320px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:30px;background:radial-gradient(circle,#4a1f8f,#1a0b3a 70%);box-shadow:0 0 0 10px #15172a,0 0 0 12px rgba(190,140,255,.5),0 0 60px rgba(160,90,255,.6);font-family:Bungee;font-size:24px;line-height:1.25;color:#d8ff7a;text-shadow:0 0 18px #b6ff3a}
+#pista p{font-weight:900;font-size:20px;margin:22px 0 6px}
+.big{font-family:Bungee;font-size:28px;text-align:center;margin:20px 0 6px}
+.center{text-align:center;color:var(--mute)}
+.ok{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:900}
+</style></head><body>
+<main id="join">
+ <img src="img/logo.webp" alt="Apagón" style="width:100%;max-width:360px;margin:10px auto 0;display:block">
+ <p class="center" style="margin:0">Tu celular es la linterna. La tele muestra el juego.</p>
+ <form id="f">
+  <label for="name">Tu nombre</label><input id="name" maxlength="12" required autocomplete="nickname" placeholder="¿Cómo te llamás?">
+  <label for="code">Código de la tele</label><input id="code" maxlength="6" required autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ej.: 0ABCDE">
+  <button class="main" type="submit">ENTRAR</button>
+  <div class="err" id="err" role="alert"></div>
+ </form>
+ <p class="center" style="font-size:14px">Agarrá el celu acostado, con la punta hacia la tele, como una linterna. Si no tiene giroscopio, se juega arrastrando el dedo.</p>
+</main>
+
+<main id="game" hidden>
+ <div class="hd"><div class="av" id="av">?</div><div><div class="n" id="nm"></div><small id="col"></small></div>
+  <div class="batt"><span id="bt">100%</span><div class="bar"><i id="bi" style="width:100%"></i></div></div></div>
+ <div class="tip" id="tip">APUNTÁ A LA TELE</div>
+ <div id="pad"><div class="r" style="inset:12%"></div><div class="r" style="inset:28%"></div><div class="r" style="inset:42%"></div><div class="h"></div><div class="v"></div><div id="dot"></div><div id="padTip"></div></div>
+ <div class="row"><button class="small" id="recentrar">Recentrar</button><button class="small" id="modo">Modo: táctil</button></div>
+ <div id="heart"><b>♥</b><span id="heartT">Todo tranquilo</span></div>
+ <div id="msg" aria-live="polite"></div>
+ <div class="row"><button id="luz" class="on">LUZ</button><button id="uv">UV</button></div>
+ <button class="small" id="cargar">⚡ Sacudí el celu (o tocá acá) para cargar</button>
+ <button class="main" id="empezar" hidden>EMPEZAR PARTIDA</button>
+ <button class="main" id="otra" hidden>JUGAR OTRA VEZ</button>
+</main>
+
+<div id="pista" hidden><div><div class="lens" id="pistaT"></div><p>🔒 Solo vos ves esto</p><div class="center">¡Contáselo a tu equipo!</div><button class="main" id="pistaOk">LISTO</button></div></div>
+
+<script src="lib/mqtt.min.js"></script>
+<script src="comun.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+let store = {}; try { store = JSON.parse(sessionStorage.getItem('apagon') || '{}'); } catch (e) {}
+$('code').value = (Q.get('c') || store.code || '').toUpperCase();
+$('name').value = store.name || '';
+const pid = store.pid || ('p' + Math.random().toString(36).slice(2, 12));
+
+let mq = null, CODE = '', NAME = '', joined = false, slot = -1, lastSala = 0, fase = 'lobby';
+let x = .5, y = .5, on = true, uvHold = false, bat = 100, gyro = false, gyroAvail = false, a0 = null, b0 = null, ga = 0, gb = 0;
+let ac = null;
+function beep(f, d = .08, v = .05) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(ac.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.stop(ac.currentTime + d); } catch (e) {} }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function send(o) { if (mq && mq.connected) mq.publish(AP.topico(CODE, 'up/' + pid), JSON.stringify(o)); }
+
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const code = $('code').value.trim().toUpperCase(), name = AP.limpiar($('name').value, 12);
+  if (!name || !AP.codigoValido(code)) { $('err').textContent = 'Revisá tu nombre y el código de 6 letras que se ve en la tele.'; return; }
+  // permisos de sensores en iPhone (tienen que pedirse en el toque)
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (er) {}
+  try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch (er) {}
+  beep(660, .05, .02);
+  CODE = code; NAME = name;
+  try { sessionStorage.setItem('apagon', JSON.stringify({ code, name, pid })); } catch (er) {}
+  $('err').textContent = 'Conectando…';
+  try { mq = await AP.conectar(Number(code[0])); } catch (er) { $('err').textContent = 'No pudimos conectarnos. Revisá internet y probá otra vez.'; return; }
+  mq.subscribe(AP.topico(CODE, 'down'));
+  mq.on('message', (t, buf) => { const d = AP.json(buf); if (d) recibir(d); });
+  mq.on('connect', () => mq.subscribe(AP.topico(CODE, 'down')));
+  send({ t: 'hola', n: NAME });
+  $('err').textContent = 'Buscando la tele…';
+  setInterval(() => { if (!joined) send({ t: 'hola', n: NAME }); }, 1500);
+  setTimeout(() => { if (!joined) $('err').textContent = 'La tele no responde. Revisá el código y que la tele siga abierta.'; }, 9000);
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (er) {}
+};
+
+function recibir(d) {
+  if (d.t === 'sala') {
+    lastSala = Date.now(); fase = d.fase;
+    const me = (d.jug || []).find(j => j.pid === pid);
+    if (me && !joined) entrar(me.s);
+    if (!me && joined) { joined = false; send({ t: 'hola', n: NAME }); }
+    $('empezar').hidden = !(joined && fase === 'lobby');
+    $('otra').hidden = !(joined && fase === 'fin');
+  } else if (d.t === 'rech' && d.pid === pid) { $('err').textContent = d.m || 'No se pudo entrar.'; try { mq.end(true); } catch (e) {} }
+  else if (d.t === 'peligro' && joined) peligro(d.lvl | 0);
+  else if (d.t === 'pista' && d.pid === pid) { $('pistaT').textContent = AP.limpiar(d.txt, 80); $('pista').hidden = false; vib([60, 40, 60]); beep(990, .2); }
+  else if (d.t === 'msg') { $('msg').textContent = AP.limpiar(d.txt, 80); clearTimeout(recibir.mt); recibir.mt = setTimeout(() => $('msg').textContent = '', 4000); }
+  else if (d.t === 'fin') { $('msg').textContent = d.win ? '¡Ganaron! ' + (d.pts | 0) + ' puntos' : 'Las sombras atraparon a Luci'; $('otra').hidden = false; $('otra').textContent = d.win ? 'JUGAR OTRA VEZ' : 'VOLVER A INTENTAR'; }
+}
+function entrar(s) {
+  joined = true; slot = s; const c = AP.COLORES[s] || AP.COLORES[0];
+  document.documentElement.style.setProperty('--c', c.hex);
+  $('av').textContent = NAME[0].toUpperCase(); $('nm').textContent = NAME; $('col').textContent = 'Linterna ' + c.n.toLowerCase();
+  $('join').hidden = true; $('game').hidden = false; vib(80); beep(880, .12);
+  setModo(gyroAvail);
+}
+setInterval(() => { if (joined && Date.now() - lastSala > 9000) $('msg').textContent = 'La tele no responde… ¿sigue abierta?'; }, 3000);
+
+let pt = 0;
+function peligro(l) {
+  const h = $('heart'); h.className = 'l' + l; $('heartT').textContent = l >= 3 ? '¡Una sombra está encima de Luci!' : l === 2 ? '¡Se acerca una sombra!' : 'Algo se mueve en la oscuridad…';
+  vib(l >= 3 ? [120, 60, 120] : l === 2 ? [70, 50, 70] : 40); beep(l >= 3 ? 220 : 160, .1, .04);
+  clearTimeout(pt); pt = setTimeout(() => { h.className = ''; $('heartT').textContent = 'Todo tranquilo'; }, 1500);
+}
+
+// ---------- apuntar ----------
+const pad = $('pad'), dot = $('dot');
+function setModo(g) { gyro = g && gyroAvail; $('modo').textContent = 'Modo: ' + (gyro ? 'giroscopio' : 'táctil'); $('padTip').textContent = gyro ? 'Mové el celu' : 'Arrastrá el dedo'; $('tip').textContent = gyro ? 'APUNTÁ A LA TELE' : 'ARRASTRÁ PARA MOVER LA LUZ'; a0 = null; }
+$('modo').onclick = () => { if (!gyroAvail) { $('msg').textContent = 'Este celu no tiene giroscopio disponible'; return; } setModo(!gyro); };
+$('recentrar').onclick = () => { a0 = null; x = .5; y = .5; vib(30); };
+addEventListener('deviceorientation', e => {
+  if (e.alpha == null) return;
+  if (!gyroAvail) { gyroAvail = true; if (joined) setModo(true); }
+  if (!gyro) return;
+  if (a0 == null) { a0 = e.alpha; b0 = e.beta; }
+  let da = a0 - e.alpha; da = ((da + 540) % 360) - 180;
+  ga = Math.max(0, Math.min(1, .5 + da / 50));
+  gb = Math.max(0, Math.min(1, .5 - (e.beta - b0) / 32));
+  x = ga; y = gb;
+});
+let drag = null;
+pad.addEventListener('pointerdown', e => { if (gyro) return; drag = { x: e.clientX, y: e.clientY }; pad.setPointerCapture(e.pointerId); });
+pad.addEventListener('pointermove', e => { if (!drag || gyro) return; const r = pad.getBoundingClientRect(); x = Math.max(0, Math.min(1, x + (e.clientX - drag.x) / r.width * 1.3)); y = Math.max(0, Math.min(1, y + (e.clientY - drag.y) / r.height * 1.3)); drag = { x: e.clientX, y: e.clientY }; });
+pad.addEventListener('pointerup', () => drag = null); pad.addEventListener('pointercancel', () => drag = null);
+
+// ---------- botones ----------
+$('luz').onclick = () => { on = !on; $('luz').classList.toggle('on', on); vib(25); };
+const uvb = $('uv');
+const uvOn = e => { e.preventDefault(); uvHold = true; uvb.classList.add('on'); vib(20); }, uvOff = () => { uvHold = false; uvb.classList.remove('on'); };
+uvb.addEventListener('pointerdown', uvOn); uvb.addEventListener('pointerup', uvOff); uvb.addEventListener('pointerleave', uvOff); uvb.addEventListener('pointercancel', uvOff);
+uvb.addEventListener('contextmenu', e => e.preventDefault());
+$('empezar').onclick = () => send({ t: 'boton', k: 'empezar' });
+$('otra').onclick = () => { send({ t: 'boton', k: 'otra' }); $('otra').hidden = true; };
+$('pistaOk').onclick = () => $('pista').hidden = true;
+function cargar(n) { bat = Math.min(100, bat + n); }
+$('cargar').onclick = () => { cargar(4); vib(15); };
+let lastShake = 0;
+addEventListener('devicemotion', e => {
+  const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null; if (!a) return;
+  const m = Math.hypot(a.x, a.y, a.z), now = Date.now();
+  if (m > 13 && now - lastShake > 160) { lastShake = now; cargar(5); }
+});
+
+// ---------- bucle: batería y envío ----------
+let lastSent = '', lastT = 0, prev = performance.now();
+function tick(now) {
+  const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+  const uv = uvHold && bat > 0;
+  if (joined && fase === 'juego') { if (uv) bat -= 3 * dt; else if (on) bat -= 1.3 * dt; bat = Math.max(0, bat); }
+  dot.style.left = (x * 100) + '%'; dot.style.top = (y * 100) + '%';
+  dot.style.background = uv ? 'var(--uv)' : 'var(--c)'; dot.style.opacity = on && bat > 0 ? 1 : .3;
+  $('bt').textContent = Math.round(bat) + '%'; $('bi').style.width = bat + '%';
+  $('cargar').style.display = bat < 35 ? '' : 'none';
+  if (joined && now - lastT > 66) {
+    const o = { t: 'in', x: +x.toFixed(3), y: +y.toFixed(3), on, uv, b: Math.round(bat) }, s = JSON.stringify(o);
+    if (s !== lastSent || now - lastT > 600) { send(o); lastSent = s; lastT = now; }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+addEventListener('pagehide', () => send({ t: 'chau' }));
+})();
+</script>
+</body></html>
