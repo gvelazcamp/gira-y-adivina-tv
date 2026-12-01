@@ -22,7 +22,7 @@ Estados: 💡 IDEA · 🧪 PROTOTIPO · ✅ HECHO · ❌ DESCARTADA
 | 010 | [Taxi aéreo de a dos](010-gaviota-taxi/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCWEWk/) | 2 o 4 | 💡 IDEA |
 | 011 | [¿Cuántos hay?](011-cuantos-hay/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmX8ABB/) | 1 a 8 | 🧪 EN PROTOTIPO |
 | 012 | [Postre Chajá a cucharazos](012-postre-chaja/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmXReFc/) | 1 a 6 coop | 💡 IDEA |
-| 013 | [Romper la muralla](013-romper-muralla/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmX1Doj/) | 1 a 8 | 🧪 EN PROTOTIPO |
+| 013 | [¡Pingüino al agua! (antes Romper la muralla)](013-romper-muralla/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmX1Doj/) | 1 a 8 | 🧪 EN PROTOTIPO |
 | 014 | [Batí la crema](014-bati-la-crema/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCvnGh/) | 1 a 6 coop | 💡 IDEA |
 | 015 | [La feria](015-la-feria/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCTwLN/) | 2 contra 2 | 💡 IDEA |
 | 016 | [Cortá para el puchero](016-puchero-ninja/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCWmhA/) | 1 a 6 | 💡 IDEA |
