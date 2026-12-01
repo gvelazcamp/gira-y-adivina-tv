@@ -18,6 +18,15 @@ Estados: 💡 IDEA · 🧪 PROTOTIPO · ✅ HECHO · ❌ DESCARTADA
 | 006 | [¡Dalo vuelta! (panqueques)](006-panqueques/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCwm1v/) | 1 a 6 | 💡 IDEA |
 | 007 | [Banderazo (Simón dice con el cuerpo)](007-simon-dice-movimiento/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCW4pB/) | 1 a 6 | 💡 IDEA |
 | 008 | [Tiro al blanco en el Parque Rodó](008-tiro-al-blanco/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCwAnc/) | 1 a 6 | 💡 IDEA |
+| 009 | [Lazo gaucho](009-lazo-gaucho/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCwyDG/) | 1 a 6 | 💡 IDEA |
+| 010 | [Taxi aéreo de a dos](010-gaviota-taxi/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCWEWk/) | 2 o 4 | 💡 IDEA |
+| 011 | [¿Cuántos hay?](011-cuantos-hay/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmX8ABB/) | 1 a 8 | 💡 IDEA (rápido) |
+| 012 | [Postre Chajá a cucharazos](012-postre-chaja/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmXReFc/) | 1 a 6 coop | 💡 IDEA |
+| 013 | [Romper la muralla](013-romper-muralla/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmX1Doj/) | 1 a 8 | 💡 IDEA (rápido) |
+| 014 | [Batí la crema](014-bati-la-crema/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCvnGh/) | 1 a 6 coop | 💡 IDEA |
+| 015 | [La feria](015-la-feria/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCTwLN/) | 2 contra 2 | 💡 IDEA |
+| 016 | [Cortá para el puchero](016-puchero-ninja/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCWmhA/) | 1 a 6 | 💡 IDEA |
+| 017 | [¿Cuántas gaviotas hay?](017-cuantos-pajaros/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCs9bv/) | va con la 011 | 💡 IDEA |
 
 ## Ideas generales
 
