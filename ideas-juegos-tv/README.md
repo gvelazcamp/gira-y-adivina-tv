@@ -15,6 +15,9 @@ Estados: 💡 IDEA · 🧪 PROTOTIPO · ✅ HECHO · ❌ DESCARTADA
 | 003 | [Triatlón de la Rambla](003-triatlon-rambla/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCTr5L/) | 1 a 5 | 💡 IDEA |
 | 004 | [Chivito al ritmo](004-desayuno-ritmo/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCgKeS/) | 1 a 4 | 💡 IDEA |
 | 005 | [Mitad y mitad](005-asado-mitad/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCGfH4/) | 1 a 8 | 💡 IDEA |
+| 006 | [¡Dalo vuelta! (panqueques)](006-panqueques/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCwm1v/) | 1 a 6 | 💡 IDEA |
+| 007 | [Banderazo (Simón dice con el cuerpo)](007-simon-dice-movimiento/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCW4pB/) | 1 a 6 | 💡 IDEA |
+| 008 | [Tiro al blanco en el Parque Rodó](008-tiro-al-blanco/idea.md) | [TikTok](https://vt.tiktok.com/ZSsmCwAnc/) | 1 a 6 | 💡 IDEA |
 
 ## Ideas generales
 
